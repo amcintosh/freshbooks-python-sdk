@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Percent-encode filter values in the query string, so values with `&`, `#`, `+` or spaces
+  (and time zone offsets such as `+02:00`) reach the API unchanged
+
 ## 1.4.0
 
 - Drop support for python 3.8, 3.9 as they are end of life and no longer available on Ubuntu 26.04 LTS

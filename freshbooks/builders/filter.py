@@ -1,5 +1,6 @@
 from datetime import date, datetime
 from typing import Any, Optional, Union, List, Tuple
+from urllib.parse import quote
 
 from freshbooks.builders import Builder
 
@@ -206,10 +207,17 @@ class FilterBuilder(Builder):
         query_string = ""
         for filter_type, field, value in self._filters:
             if filter_type in ("like", "between") or (is_accounting_like and filter_type == "equals"):
-                query_string = f"{query_string}&search[{field}]={value}"
+                query_string = f"{query_string}&search[{field}]={_encode(value)}"
             if filter_type == "in":
                 for val in value:
-                    query_string = f"{query_string}&search[{field}][]={val}"
+                    query_string = f"{query_string}&search[{field}][]={_encode(val)}"
             if filter_type in ("bool", "date_time") or (not is_accounting_like and filter_type == "equals"):
-                query_string = f"{query_string}&{field}={value}"
+                query_string = f"{query_string}&{field}={_encode(value)}"
         return query_string
+
+
+def _encode(value: Any) -> str:
+    """Percent-encode a value for the query string, so that characters such as
+    `&`, `#`, `+` and spaces stay part of the value. `:` is kept for readable
+    times (`2020-10-17T13:14:07`)."""
+    return quote(str(value), safe=":")

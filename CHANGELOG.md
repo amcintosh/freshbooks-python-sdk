@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-- Percent-encode filter values in the query string, so values with `&`, `#`, `+` or spaces
-  (and time zone offsets such as `+02:00`) reach the API unchanged
+- Fix filter value encoding in the query string so values with `&`, `#`, `+`, spaces, and time zone
+  offsets (such as `+02:00`) reach the API unchanged
 
 ## 1.4.0
 

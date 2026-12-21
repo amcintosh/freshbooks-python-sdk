@@ -2,8 +2,9 @@
 
 ## Unreleased
 
-- Fix filter value encoding in the query string so values with `&`, `#`, `+`, spaces, and time zone
+- Fix `FilterBuilder` value encoding in the query string so values with `&`, `#`, `+`, spaces, and time zone
   offsets (such as `+02:00`) reach the API unchanged
+- Fix `FilterBuilder.between()` to keep a bound of `0` instead of dropping it
 
 ## 1.4.0
 

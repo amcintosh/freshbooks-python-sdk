@@ -169,11 +169,11 @@ class FilterBuilder(Builder):
         Returns:
             The FilterBuilder instance
         """
-        if min:
+        if min is not None:
             min_field = self._convert_between_field_name(field, "_min")
             min_value = self._convert_between_value(min)
             self._filters.append(("between", min_field, min_value))
-        if max:
+        if max is not None:
             max_field = self._convert_between_field_name(field, "_max")
             max_value = self._convert_between_value(max)
             self._filters.append(("between", max_field, max_value))

@@ -118,6 +118,16 @@ class TestFilter:
 
         assert filter.build() == "&search[amount_min]=1&search[amount_max]=10"
 
+    def test_between_zero_bounds(self):
+        filter = FilterBuilder()
+        filter.between("amount", 0, 10)
+        filter.between("balance", min=-5, max=0)
+
+        assert filter.build() == (
+            "&search[amount_min]=0&search[amount_max]=10"
+            "&search[balance_min]=-5&search[balance_max]=0"
+        )
+
     def test_between_min_specified(self):
         filter = FilterBuilder()
         filter.between("amount_min", min=1)

@@ -94,6 +94,24 @@ class TestFilter:
 
         assert filter.build() == "&search[user_like]=leaf"
 
+    def test_values_are_url_encoded(self):
+        filter = FilterBuilder()
+        filter.like("organization_like", "Smith & Sons #2")
+        filter.equals("email", "bob+test@example.com")
+        filter.in_list("userids", ["a=b", "c d"])
+
+        assert filter.build() == (
+            "&search[organization_like]=Smith%20%26%20Sons%20%232"
+            "&search[email]=bob%2Btest%40example.com"
+            "&search[userids][]=a%3Db&search[userids][]=c%20d"
+        )
+
+    def test_date_time_offset_is_url_encoded(self):
+        filter = FilterBuilder()
+        filter.date_time("updated_since", "2020-10-17T13:14:07+02:00")
+
+        assert filter.build() == "&updated_since=2020-10-17T13:14:07%2B02:00"
+
     def test_between_min_max(self):
         filter = FilterBuilder()
         filter.between("amount", 1, 10)

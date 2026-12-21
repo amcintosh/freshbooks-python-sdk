@@ -94,8 +94,9 @@
 
 <span class="gu">## Unreleased</span>
 
-<span class="k">-</span><span class="w"> </span>Fix filter value encoding in the query string so values with <span class="sb">`&amp;`</span>, <span class="sb">`#`</span>, <span class="sb">`+`</span>, spaces, and time zone
+<span class="k">-</span><span class="w"> </span>Fix <span class="sb">`FilterBuilder`</span> value encoding in the query string so values with <span class="sb">`&amp;`</span>, <span class="sb">`#`</span>, <span class="sb">`+`</span>, spaces, and time zone
   offsets (such as <span class="sb">`+02:00`</span>) reach the API unchanged
+<span class="k">-</span><span class="w"> </span>Fix <span class="sb">`FilterBuilder.between()`</span> to keep a bound of <span class="sb">`0`</span> instead of dropping it
 
 <span class="gu">## 1.4.0</span>
 

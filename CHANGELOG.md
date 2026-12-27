@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Install `tzdata` on Windows, which has no system time zone database, so accounting datetimes in
+  US/Eastern can be converted instead of raising `ZoneInfoNotFoundError`
+
 ## 1.4.1
 
 - Fix `FilterBuilder` value encoding in the query string so values with `&`, `#`, `+`, spaces, and time zone

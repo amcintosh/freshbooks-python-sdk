@@ -1,3 +1,4 @@
 urllib3>=1.26
 requests
 backports.zoneinfo;python_version<"3.9"
+tzdata;sys_platform=="win32"

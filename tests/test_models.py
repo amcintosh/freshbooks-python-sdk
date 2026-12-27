@@ -91,3 +91,10 @@ class TestListResult:
         result = Result(model_name, {model_name: {field_name: value}})
 
         assert getattr(result, field_name) == expected, f"{model_name}.{field_name} should equal {expected}"
+
+    @pytest.mark.parametrize("value", ["20240115", "2024W031", "2024-W03-1", "20240115T103000"])
+    def test_other_iso_forms_stay_strings(self, value):
+        # Python 3.11+ fromisoformat reads these, but FreshBooks dates start with yyyy-MM-dd
+        result = Result("invoice", {"invoice": {"invoice_number": value}})
+
+        assert result.invoice_number == value

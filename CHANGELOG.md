@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Fix result fields such as an invoice number `20240115` being read as dates on Python 3.11+. Only strings
+  that start with `yyyy-MM-dd` are parsed as dates or datetimes
+
 ## 1.4.1
 
 - Fix `FilterBuilder` value encoding in the query string so values with `&`, `#`, `+`, spaces, and time zone

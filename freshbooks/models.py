@@ -1,4 +1,5 @@
 import contextlib
+import re
 from collections import namedtuple
 from copy import deepcopy
 from datetime import date, datetime, timezone
@@ -9,6 +10,11 @@ try:
     from zoneinfo import ZoneInfo  # type: ignore
 except ImportError:  # pragma: no cover
     from backports.zoneinfo import ZoneInfo  # type: ignore
+
+# FreshBooks dates and datetimes start with "yyyy-MM-dd". Since Python 3.11,
+# `fromisoformat` also reads forms such as "20240115" or "2024W031", which
+# can be invoice numbers or other plain strings.
+_DATE_PREFIX = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 ACCOUNTING_UTC_DATE_FIELDS = {
     "bill": ["created_at", "updated_at"],
@@ -68,7 +74,7 @@ class Result:
             # If a list of dictionaries, we want to return a sub-ListResult.
             # Otherwise return the list of literals.
             return ListResult(field, field, {field: field_data}, include_pages=False)
-        if isinstance(field_data, str):
+        if isinstance(field_data, str) and _DATE_PREFIX.match(field_data):
             # Check if the String is a date
             with contextlib.suppress(ValueError):
                 return date.fromisoformat(field_data)  # type: ignore
